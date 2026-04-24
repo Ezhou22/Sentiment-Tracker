@@ -1,0 +1,51 @@
+# 10-K sections to extract for sentiment analysis.
+#
+# Dash characters are written with regex unicode escapes because filings use a
+# mix of hyphen, en dash, and em dash after item numbers.
+
+sections:
+  - name: "Item_1A"
+    display_name: "Risk Factors"
+    # Prefer numbered Item 1A headers. The unnumbered fallback covers older
+    # annual-report style 10-Ks whose visible section headers omit item labels.
+    header_patterns:
+      - "(?:^|\\n)\\s*item\\s*1a\\.?\\s*[:\\-\\u2013\\u2014]?\\s*risk\\s*factors"
+      - "(?:^|\\n)\\s*risk\\s+factors\\s*(?:\\n|$)"
+    # End patterns: try multiple successors, nearest wins.
+    end_patterns:
+      - "(?:^|\\n)\\s*item\\s*1b\\.?\\s*[:\\-\\u2013\\u2014]?\\s*unresolved"
+      - "(?:^|\\n)\\s*item\\s*1b\\.?\\s*[:\\-\\u2013\\u2014]?\\s*staff"
+      - "(?:^|\\n)\\s*item\\s*1c\\.?\\s*[:\\-\\u2013\\u2014]?\\s*cybersecurity"
+      - "(?:^|\\n)\\s*item\\s*2\\.?\\s*[:\\-\\u2013\\u2014]?\\s*properties"
+      - "(?:^|\\n)\\s*item\\s*3\\.?\\s*[:\\-\\u2013\\u2014]?\\s*legal\\s*proceedings"
+      - "(?:^|\\n)\\s*properties\\s*(?:\\n|$)"
+      - "(?:^|\\n)\\s*legal\\s+proceedings\\s*(?:\\n|$)"
+    min_word_count: 500
+
+  - name: "Item_7"
+    display_name: "MD&A"
+    # Match "Item 7" at line start, not followed by "A" to avoid Item 7A.
+    # The unnumbered fallback covers older annual-report style headings.
+    header_patterns:
+      - "(?:^|\\n)\\s*item\\s*7\\.?\\s*[:\\-\\u2013\\u2014]?\\s*management[\\s'\\u2019]*s?\\s*discussion"
+      - "(?:^|\\n)\\s*item\\s*7(?!a)\\.?\\s*[:\\-\\u2013\\u2014]"
+      - "(?:^|\\n)\\s*management[\\s'\\u2019]*s?\\s+discussion\\s+and\\s+analysis"
+    end_patterns:
+      - "(?:^|\\n)\\s*item\\s*7a\\.?\\s*[:\\-\\u2013\\u2014]?\\s*quantitative"
+      - "(?:^|\\n)\\s*item\\s*8\\.?\\s*[:\\-\\u2013\\u2014]?\\s*financial\\s*statements"
+      - "(?:^|\\n)\\s*supplemental\\s+information\\s*(?:\\n|$)"
+      - "(?:^|\\n)\\s*selected\\s+financial\\s+data\\s*(?:\\n|$)"
+      - "(?:^|\\n)\\s*quantitative\\s+and\\s+qualitative\\s+disclosures"
+    min_word_count: 1000
+
+  - name: "Item_7A"
+    display_name: "Quantitative and Qualitative Disclosures"
+    header_patterns:
+      - "(?:^|\\n)\\s*item\\s*7a\\.?\\s*[:\\-\\u2013\\u2014]?\\s*quantitative"
+      - "(?:^|\\n)\\s*quantitative\\s+and\\s+qualitative\\s+disclosures"
+    end_patterns:
+      - "(?:^|\\n)\\s*item\\s*8\\.?\\s*[:\\-\\u2013\\u2014]?\\s*financial\\s*statements"
+      - "(?:^|\\n)\\s*item\\s*9\\.?\\s*[:\\-\\u2013\\u2014]?\\s*changes"
+      - "(?:^|\\n)\\s*business\\s*(?:\\n|$)"
+      - "(?:^|\\n)\\s*risk\\s+factors\\s*(?:\\n|$)"
+    min_word_count: 100

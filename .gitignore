@@ -1,0 +1,36 @@
+# Data artifacts (generated, not source)
+data/
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-broken/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+pytest-cache-files-*/
+test-tmp/
+test-tmp-manual/
+*.log
+*.tmp
+
+# Local env / secrets
+.env
+.env.*
+
+# Quarto
+docs/overview_files/
+docs/overview.html
+docs/overview.pdf
+.quarto/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

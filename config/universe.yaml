@@ -1,0 +1,49 @@
+# Universe definition for earnings sentiment study
+# All parameters are defended in docs/methodology.md
+
+universe:
+  # Market cap filter: DISABLED for Phase 1.
+  # Rationale: accurate point-in-time market caps require paid data sources
+  # (CRSP / Compustat). A yfinance-based approximation drops delisted tickers,
+  # reintroducing the exact survivorship bias we're trying to avoid.
+  # We instead take "all US ex-financial 10-K filers" as the universe,
+  # which is more defensible and simpler. Size effects can be studied
+  # cross-sectionally after the fact using reported fundamentals.
+  market_cap_threshold_usd: null
+
+  # Date range (inclusive)
+  # 2015-2024 captures pre-COVID, COVID, and post-COVID rate regimes
+  start_year: 2015
+  end_year: 2024
+
+  # Form types to include
+  form_types:
+    - "10-K"
+
+  # Exchanges (null means all US exchanges via SEC EDGAR)
+  exchanges: null
+
+  # Exclusions
+  # SIC codes for financials (6000-6999) include banks, insurers, REITs.
+  # Financials have different MD&A/risk factor conventions; excluding keeps
+  # cross-sectional analysis cleaner. Document this decision in writeup.
+  excluded_sic_ranges:
+    - [6000, 6999]  # Finance, Insurance, Real Estate
+
+# Data sources
+sources:
+  # SEC EDGAR company tickers JSON
+  company_tickers_url: "https://www.sec.gov/files/company_tickers.json"
+
+  # SEC Financial Data API base
+  company_facts_base: "https://data.sec.gov/api/xbrl/companyfacts"
+
+  # Filings base
+  edgar_archives_base: "https://www.sec.gov/Archives/edgar/data"
+
+# Required by SEC - must be set via env var SEC_USER_AGENT
+# Format: "Your Name your.email@domain.com"
+user_agent_env: "SEC_USER_AGENT"
+
+# Rate limiting (SEC allows 10 req/sec; we use 8 to be safe)
+requests_per_second: 8
